@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+venv/
+.ivy_data.db
+ivy_data.db

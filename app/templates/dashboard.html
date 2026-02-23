@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="flex flex-col gap-6">
+
+  <!-- Header Section -->
+  <div class="rounded-2xl glass p-6">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-semibold tracking-tight">
+          Elite University Opportunity Tracker
+        </h1>
+        <p class="muted text-sm mt-1">
+          Monitor selected elite universities and track newly extracted academic data.
+        </p>
+      </div>
+
+      <div class="flex gap-3">
+        <div class="px-4 py-2 rounded-xl glass">
+          <div class="text-xs muted">Universities</div>
+          <div class="text-lg font-semibold">{{ universities | length }}</div>
+        </div>
+
+        <div class="px-4 py-2 rounded-xl glass">
+          <div class="text-xs muted">Total Records</div>
+          <div class="text-lg font-semibold">{{ record_count }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="mt-5 flex flex-col md:flex-row gap-3">
+      <input id="searchBox" type="text"
+             placeholder="Search university..."
+             class="w-full md:w-96 px-4 py-3 rounded-xl bg-slate-950 border border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500/60" />
+
+      <div class="text-sm muted flex items-center">
+        Click a university to view extracted records.
+      </div>
+    </div>
+  </div>
+
+  <!-- University Cards -->
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4" id="uniGrid">
+    {% for uni in universities %}
+      <a href="/university/{{ uni }}"
+         data-uni="{{ uni | lower }}"
+         class="uniCard group rounded-2xl border border-white/10 bg-gradient-to-b from-white/6 to-white/3 p-5 hover:border-white/20 hover:from-white/10 transition">
+
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-lg font-semibold">{{ uni }}</div>
+            <div class="text-xs muted mt-1">
+              View latest extracted data
+            </div>
+          </div>
+
+          <div class="h-10 w-10 rounded-xl bg-white/5 border border-white/10 grid place-items-center group-hover:bg-white/10">
+            <span class="text-slate-200">→</span>
+          </div>
+        </div>
+
+      </a>
+    {% endfor %}
+  </div>
+
+  <!-- Last Run Info -->
+  <div class="rounded-2xl glass p-4 text-sm muted">
+    <div>
+      Last Manual Run:
+      {% if last_run.time %}
+        {{ last_run.time }}
+      {% else %}
+        Not executed yet
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const searchBox = document.getElementById("searchBox");
+  const cards = Array.from(document.getElementsByClassName("uniCard"));
+
+  function applySearch() {
+    const q = (searchBox.value || "").toLowerCase().trim();
+
+    cards.forEach(card => {
+      const name = card.dataset.uni || "";
+      card.style.display = (!q || name.includes(q)) ? "" : "none";
+    });
+  }
+
+  searchBox.addEventListener("input", applySearch);
+  applySearch();
+</script>
+
+{% endblock %}

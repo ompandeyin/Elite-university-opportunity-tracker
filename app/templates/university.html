@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+    <div>
+        <a href="/">← Back to Dashboard</a>
+        <h2 style="margin:10px 0 5px 0;">{{ university }}</h2>
+        <div class="muted">Extracted academic data and recent records</div>
+    </div>
+
+    <a href="/run-university/{{ university }}">
+        <button class="btn">Run Scraper</button>
+    </a>
+</div>
+
+{% if records and records|length > 0 %}
+
+    {% for item in records %}
+
+        <div class="card">
+
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px;">
+                <div>
+                    <strong>{{ item.page_type }}</strong><br>
+                    <span class="muted">{{ item.extracted_at }}</span>
+                </div>
+
+                <div>
+                    <a href="{{ item.url }}" target="_blank">View Source ↗</a>
+                </div>
+            </div>
+
+            {% if item.data is mapping %}
+                {% for key, value in item.data.items() %}
+                    <div style="margin-bottom:10px; padding:10px; background:#0f172a; border-radius:5px;">
+                        <strong>{{ key }}</strong><br>
+                        {{ value }}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div style="padding:10px; background:#0f172a; border-radius:5px;">
+                    {{ item.data }}
+                </div>
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <div class="card">
+        <div class="muted">No records found yet.</div>
+    </div>
+
+{% endif %}
+
+{% endblock %}
